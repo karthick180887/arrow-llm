@@ -1,0 +1,40 @@
+name: llm-lab
+
+services:
+  # Local model server. Notebooks reach it at http://localhost:11434
+  ollama:
+    image: ollama/ollama:latest
+    restart: unless-stopped
+    volumes:
+      - ollama-models:/root/.ollama
+    # The lab container shares this container's network (see below),
+    # so the lab's ports are published here. Bound to this machine only.
+    ports:
+      - "127.0.0.1:8888:8888"            # JupyterLab
+      - "127.0.0.1:7860-7869:7860-7869"  # Gradio apps
+
+  # JupyterLab with every package needed for Weeks 1-8
+  lab:
+    build:
+      context: .
+    image: llm-lab:latest
+    restart: unless-stopped
+    depends_on:
+      - ollama
+    # Share the ollama container's network so that "localhost:11434"
+    # in the notebooks works without any code changes.
+    network_mode: "service:ollama"
+    env_file:
+      - path: ../.env        # API keys - see .env.example
+        required: false
+    environment:
+      JUPYTER_TOKEN: ${JUPYTER_TOKEN:-llm-lab}
+      GRADIO_SERVER_NAME: 0.0.0.0
+      HF_HOME: /cache/huggingface
+    volumes:
+      - ..:/workspace                     # the whole course folder
+      - hf-cache:/cache/huggingface       # downloaded models and datasets
+
+volumes:
+  ollama-models:
+  hf-cache:
