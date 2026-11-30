@@ -1,0 +1,80 @@
+[project]
+name = "llm-lab"
+version = "0.1.0"
+description = "Jupyter notebook lab for the 8-week LLM engineering programme"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    # Notebook environment
+    "jupyterlab>=4.4",
+    "ipykernel>=6.30.1",
+    "ipywidgets>=8.1.7",
+    "nbformat>=5.10.4",
+    "python-dotenv>=1.1.1",
+    "tqdm>=4.67.1",
+    "requests>=2.32.5",
+    "psutil>=7.1.0",
+    "setuptools>=80.9.0",
+    # Weeks 1-2: model APIs, scraping, chat UIs
+    "openai>=1.109.1",
+    "anthropic>=0.69.0",
+    "google-genai>=1.41.0",
+    "google-generativeai>=0.8.5",
+    "groq>=0.33.0",
+    "ollama>=0.6.0",
+    "litellm>=1.77.5",
+    "beautifulsoup4>=4.14.2",
+    "tiktoken>=0.11.0",
+    "gradio>=5.47.2,<6.0",
+    "pillow>=11.0",
+    "pydub>=0.25.1",
+    # Weeks 3-4: open-source models, tokenizers, code generation
+    "torch==2.9.0",
+    "transformers>=4.56.2",
+    "sentence-transformers>=5.1.1",
+    "datasets==3.6.0",
+    "accelerate>=1.10",
+    "networkx>=3.4",
+    "speedtest-cli>=2.1.3",
+    # Week 5: RAG
+    "langchain>=0.3.27",
+    "langchain-core>=0.3.76",
+    "langchain-community>=0.3.30",
+    "langchain-openai>=0.3.33",
+    "langchain-anthropic>=1.0.1",
+    "langchain-ollama>=1.0.0",
+    "langchain-huggingface>=1.0.0",
+    "langchain-chroma>=0.2.6",
+    "langchain-text-splitters>=0.3.11",
+    "langchain-experimental>=0.0.42",
+    "chromadb>=1.1.0",
+    "tenacity>=9.0",
+    # Weeks 6-7: data curation, baselines, fine-tuning
+    "numpy>=2.3.3",
+    "pandas>=2.3.3",
+    "scipy>=1.16.2",
+    "scikit-learn>=1.7.2",
+    "xgboost>=3.1.1",
+    "matplotlib>=3.10.6",
+    "plotly>=6.3.0",
+    "jupyter-dash>=0.4.2",
+    "huggingface_hub>=0.34",
+    "peft>=0.17",
+    "wandb>=0.22.1",
+    # Week 8: agents and deployment
+    "modal>=1.1.4",
+    "feedparser>=6.0.12",
+]
+
+# Notebook lab, not an installable package. uv sync installs dependencies only.
+[tool.uv]
+package = false
+
+# Match the Dockerfile default: CPU wheels from the PyTorch index.
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
