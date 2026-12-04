@@ -2,7 +2,7 @@
 
 BASE_MODEL = "meta-llama/Llama-3.2-3B"
 PROJECT_NAME = "price"
-HF_USER = "ed-donner" # your HF name here!
+HF_USER = "karthick1808" # your HF name here!
 
 LITE_MODE = False
 
